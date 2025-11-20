@@ -1,0 +1,215 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  border-right: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.sidebar-header {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tree {
+  padding: 0.5rem 0.75rem;
+  overflow: auto;
+}
+
+.vault-path {
+  font-size: 0.75rem;
+  color: #666;
+  max-width: 160px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.new-note-button {
+  font-size: 0.8rem;
+}
+
+.tree ul {
+  list-style: none;
+  padding-left: 1rem;
+  margin: 0;
+}
+
+.tree-folder {
+  font-weight: 500;
+  margin: 0.2rem 0;
+}
+
+.tree-file {
+  background: none;
+  border: none;
+  padding: 0.15rem 0.25rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tree-file-selected {
+  background: #eef2ff;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-header {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #eee;
+}
+
+.search-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.search-input {
+  padding: 0.35rem 0.5rem;
+  width: 100%;
+}
+
+.search-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-top: 0.25rem;
+  max-height: 320px;
+  overflow: auto;
+  z-index: 10;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.editor-pane {
+  flex: 1;
+  min-width: 0;
+}
+
+.editor-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor {
+  flex: 1;
+  padding: 0.5rem;
+  border: none;
+  outline: none;
+  width: 100%;
+}
+
+.editor-split {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+}
+
+.editor-raw {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+  resize: none;
+  border-right: 1px solid #eee;
+}
+
+.editor-preview {
+  background: #fafafa;
+  overflow: auto;
+}
+
+.placeholder {
+  padding: 0.5rem;
+  color: #888;
+}
+
+.search-result {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  padding: 0.4rem;
+  margin: 0.25rem;
+  background: #fafafa;
+}
+
+.search-title {
+  font-weight: 600;
+}
+
+.search-path {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.search-snippet {
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.search-tags {
+  margin-top: 0.25rem;
+}
+
+.tag {
+  display: inline-block;
+  background: #e0f2fe;
+  color: #0369a1;
+  border-radius: 999px;
+  padding: 0 0.4rem;
+  margin-right: 0.2rem;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    height: 200px;
+  }
+  .content {
+    flex-direction: column;
+  }
+  .editor-pane,
+  .search-pane {
+    flex: 1;
+    border-right: none;
+    border-top: 1px solid #eee;
+  }
+}

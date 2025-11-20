@@ -1,0 +1,140 @@
+Goal
+Build a self-hosted note-taking web application that behaves similarly to Obsidian. The app will be developed and run locally on macOS first, and it should be easy to deploy on any common Linux distribution (for example Ubuntu) with minimal changes.
+
+High-level requirements
+
+Platform and deployment
+
+Primary development and test environment: macOS (modern version).
+
+The app should run as a local web app (accessed via browser on the same network).
+
+Design the project structure so it can be deployed on other Linux systems with minimal configuration changes.
+
+Avoid OS-specific dependencies wherever possible. If anything is Mac-specific, isolate it behind clear interfaces or config.
+
+Storage model (Obsidian-style)
+
+All notes are stored as individual Markdown (.md) files on disk, not in a database.
+
+The “vault” is just a normal folder on the filesystem.
+
+The folder structure in the UI mirrors the actual folder structure on disk.
+
+When the user creates, renames, or deletes folders or notes in the UI, the same changes happen on the filesystem.
+
+Notes should be saved in UTF-8, using standard Markdown syntax.
+
+Editor behavior (Markdown + WYSIWYG)
+
+Provide a WYSIWYG editor so I do not need to remember Markdown shortcuts.
+
+Include the ability to toggle to raw Markdown view for any note.
+
+Support common formatting: headings, bold, italics, lists, checkboxes, code blocks, inline code, blockquotes, horizontal rules.
+
+Support internal note links (for example [[Note Title]] or similar) and clickable links in the rendered view.
+
+Support tagging syntax (for example #tag) and make tags discoverable for search.
+
+Search and navigation
+
+Implement advanced search across all notes and folders.
+
+Search should include:
+
+Full-text search within note content.
+
+Search by title.
+
+Optional filters for tags if possible.
+
+Search results should show snippets and the path to each note.
+
+Include a sidebar for navigating folders and notes, similar to Obsidian.
+
+Images and attachments
+
+I want to be able to paste images directly into a note (for example from clipboard screenshots).
+
+When an image is pasted, save it as an actual file (for example .png or .jpg) in a predictable folder structure within the vault (for example an “assets” or “images” subfolder).
+
+Store references to images in the Markdown so the notes remain portable (for example standard Markdown image links).
+
+UI and UX
+
+Clean, minimal interface focused on writing and organization.
+
+Responsive design that works well on both desktop browsers and mobile browsers.
+
+Core layout should include:
+
+Left: folder and note tree.
+
+Center: main editor area.
+
+Right or top: search and note metadata (optional, if it fits cleanly).
+
+Keyboard shortcuts for common actions (new note, save, search, toggle preview/edit, etc.) where practical.
+
+Networking and security
+
+Local-network access only by default.
+
+No external cloud dependencies required for core functionality.
+
+If any third-party services or CDNs are used, make them optional and document how to run fully offline.
+
+Provide a simple configuration mechanism for:
+
+Vault root directory.
+
+Port the web server listens on.
+
+Any other environment-specific settings.
+
+Tech stack expectations
+
+Use a modern, well-supported stack that runs cleanly on macOS and Linux.
+
+Backend: can be Node.js (Express, Fastify) or Python (FastAPI, Flask), or another reasonable choice; prioritize simplicity and maintainability.
+
+Frontend: a component-based framework is preferred (for example React, Vue, or Svelte) with a WYSIWYG editor that works well with Markdown (for example TipTap, Slate.js, or similar).
+
+The storage layer must read and write Markdown files directly on the filesystem rather than using a database.
+
+Installation and developer experience
+
+Provide a simple setup process for macOS:
+
+Clear instructions for installing prerequisites (for example Node or Python).
+
+Scripts or commands to start the app in development mode and production mode.
+
+Document how to deploy the same codebase on a generic Linux server.
+
+Include a configuration file or environment variables for all environment-specific options (vault path, port, etc.).
+
+Deliverables
+
+A complete initial project scaffold with:
+
+Frontend and backend code.
+
+File-based storage implementation for Markdown notes and image assets.
+
+A working WYSIWYG + Markdown editor integrated with the filesystem-based notes.
+
+Search functionality across notes (as described above).
+
+Basic tagging and internal linking support.
+
+A responsive UI that works on desktop and mobile browsers.
+
+Documentation:
+
+Setup and run instructions for macOS.
+
+Notes on how to deploy on Linux (for example Ubuntu).
+
+Configuration options and how to change them.
